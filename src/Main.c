@@ -1,20 +1,9 @@
-#if defined(__linux__)
 #include "/home/codeleaded/System/Static/Library/VWindow.h"
 #include "/home/codeleaded/System/Static/Library/WindowEngine.h"
+#include "/home/codeleaded/System/Static/Library/Scene.h"
+#include "/home/codeleaded/System/Static/Library/TextBox.h"
+#include "/home/codeleaded/System/Static/Library/Geometry.h"
 #define SYSTEM_PATH "/home/codeleaded/System/"
-#elif defined(_WINE)
-#include "/home/codeleaded/System/Static/Library/VWindow.h"
-#include "/home/codeleaded/System/Static/Library/WindowEngine.h"
-#define SYSTEM_PATH "/home/codeleaded/System/"
-#elif defined(_WIN32)
-#include "F:/home/codeleaded/System/Static/Library/VWindow.h"
-#include "F:/home/codeleaded/System/Static/Library/WindowEngine.h"
-#define SYSTEM_PATH "F:/home/codeleaded/System/"
-#elif defined(__APPLE__)
-#error "Apple not supported!"
-#else
-#error "Platform not supported!"
-#endif
 
 
 PVector VProcesses;
@@ -294,7 +283,7 @@ void* VB_Explorer(void* lpParam) {
         }
         Vector_Free(&StuffIn);
         
-        Graphics_RenderTextBox(w->SwapBuffer,w->Context.w,w->Context.h,&tb);
+        TextBox_Render(w->SwapBuffer,w->Context.w,w->Context.h,&tb);
         
         VWindow_Swap(w);
 
